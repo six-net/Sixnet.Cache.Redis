@@ -231,12 +231,12 @@ namespace Sixnet.Cache.Redis
         }
 
         /// <summary>
-        /// Register server
+        /// Connect to server
         /// </summary>
         /// <param name="server">Cache server</param>
         /// <param name="endPoints">End points</param>
         /// <param name="ignoreConnectionException">Ignore connection exception</param>
-        public static void RegisterServer(SixnetCacheServer server, IEnumerable<SixnetCacheEndPoint> endPoints, bool ignoreConnectionException = true)
+        public static void Connect(SixnetCacheServer server, IEnumerable<SixnetCacheEndPoint> endPoints, bool ignoreConnectionException = true)
         {
             var conn = CreateConnection(server, endPoints, ignoreConnectionException);
             if (conn == null)
@@ -262,58 +262,69 @@ namespace Sixnet.Cache.Redis
         }
 
         /// <summary>
-        /// Register server
+        /// Connect to server
         /// </summary>
         /// <param name="serverName">Server name</param>
         /// <param name="endPoint">End point</param>
         /// <param name="ignoreConnectionException">Ignore connection exception</param>
-        public static void RegisterServer(string serverName, SixnetCacheEndPoint endPoint, bool ignoreConnectionException = true)
+        public static void Connect(string serverName, SixnetCacheEndPoint endPoint, bool ignoreConnectionException = true)
         {
             var server = new SixnetCacheServer()
             {
                 Name = serverName,
                 Type = SixnetCacheServerType.Redis
             };
-            RegisterServer(server, new SixnetCacheEndPoint[1] { endPoint }, ignoreConnectionException);
+            Connect(server, new SixnetCacheEndPoint[1] { endPoint }, ignoreConnectionException);
         }
 
         /// <summary>
-        /// Register server
+        /// Connect to server
         /// </summary>
         /// <param name="serverName">Server name</param>
         /// <param name="host">Host</param>
         /// <param name="port">Port</param>
         /// <param name="ignoreConnectionException">Ignore connection exception</param>
-        public static void RegisterServer(string serverName, string host, int port, bool ignoreConnectionException = true)
+        public static void Connect(string serverName, string host, int port, bool ignoreConnectionException = true)
         {
-            RegisterServer(serverName, new SixnetCacheEndPoint() { Host = host, Port = port }, ignoreConnectionException);
+            Connect(serverName, new SixnetCacheEndPoint() { Host = host, Port = port }, ignoreConnectionException);
         }
 
         /// <summary>
-        /// Register server
+        /// Connect to server
         /// </summary>
         /// <param name="serverName">Server name</param>
         /// <param name="host">Host</param>
         /// <param name="ignoreConnectionException">Ignore connection exception</param>
-        public static void RegisterServer(string serverName, string host, bool ignoreConnectionException = true)
+        public static void Connect(string serverName, string host, bool ignoreConnectionException = true)
         {
-            RegisterServer(serverName, host, 6379, ignoreConnectionException);
+            Connect(serverName, host, 6379, ignoreConnectionException);
         }
 
         /// <summary>
-        /// Register server
+        /// Connect to server
         /// </summary>
         /// <param name="cacheOptions">Cache options</param>
         /// <param name="ignoreConnectionException">Ignore connection exception</param>
-        public static void RegisterServer(SixnetCacheOptions cacheOptions, bool ignoreConnectionException = true)
+        public static void Connect(SixnetCacheOptions cacheOptions, bool ignoreConnectionException = true)
         {
-            if (cacheOptions.Server?.Type == SixnetCacheServerType.Redis)
+            if (cacheOptions?.Server?.Type == SixnetCacheServerType.Redis)
             {
-                RegisterServer(cacheOptions.Server, cacheOptions.Server.EndPoints, ignoreConnectionException);
+                Connect(cacheOptions.Server, cacheOptions.Server.EndPoints, ignoreConnectionException);
             }
         }
 
+        /// <summary>
+        /// Connect to server using SixnetCacheOptions
+        /// </summary>
+        /// <param name="ignoreConnectionException"></param>
+        public static void Connect(bool ignoreConnectionException = true)
+        {
+            Connect(SixnetContainer.GetOptions<SixnetCacheOptions>(), ignoreConnectionException);
+        }
+
         #endregion
+
+        #region Utils
 
         /// <summary>
         /// get options flags
@@ -495,5 +506,7 @@ namespace Sixnet.Cache.Redis
                 _ => $"*{key}*",
             };
         }
+
+        #endregion
     }
 }
