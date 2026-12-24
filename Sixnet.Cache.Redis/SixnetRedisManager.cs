@@ -319,7 +319,7 @@ namespace Sixnet.Cache.Redis
         /// <param name="ignoreConnectionException"></param>
         public static void Connect(bool ignoreConnectionException = true)
         {
-            Connect(SixnetContainer.GetOptions<SixnetCacheOptions>(), ignoreConnectionException);
+            Connect(SixnetApp.GetOptions<SixnetCacheOptions>(), ignoreConnectionException);
         }
 
         #endregion
